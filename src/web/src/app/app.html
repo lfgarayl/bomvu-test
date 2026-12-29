@@ -1,7 +1,32 @@
 <header>
-  <h1>{{ title() }}</h1>
+  <h1><a routerLink="/candidates">Bomvu</a></h1>
+  <label>
+    Recruiter
+    <select #menu (change)="recruiters.select(menu.value)">
+      @for (recruiter of recruiters.recruiters(); track recruiter.id) {
+        <option [value]="recruiter.id" [selected]="recruiter.id === recruiters.selectedId()">
+          {{ recruiter.name }}
+        </option>
+      }
+    </select>
+  </label>
+  <button type="button" [disabled]="resetting()" (click)="reset()">Reset sample data</button>
 </header>
 
 <main>
+  @if (recruiters.failed()) {
+    <p class="error" role="alert">
+      The recruiters could not be loaded.
+      <button type="button" (click)="recruiters.load()">Try again</button>
+    </p>
+  }
+  @if (resetError(); as error) {
+    <p class="error" role="alert">{{ error.reason }} {{ error.fix }}</p>
+  }
+  <p class="success" role="status">
+    @if (resetDone()) {
+      Sample data was reset.
+    }
+  </p>
   <router-outlet />
 </main>

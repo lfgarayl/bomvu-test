@@ -1,0 +1,60 @@
+<section aria-labelledby="applications-heading">
+  <h3 id="applications-heading">Applications</h3>
+
+  @if (applications().length === 0) {
+    <p>No applications yet.</p>
+  } @else {
+    <ul class="rows">
+      @for (application of applications(); track application.id) {
+        <li>
+          <div>
+            <strong>{{ application.openingTitle }}</strong>
+            <span class="muted">{{ application.clientName }}</span>
+          </div>
+          <div>
+            Status: {{ application.status }}
+            @if (application.changedBy) {
+              <span class="muted">- Last change by {{ application.changedBy }}</span>
+            }
+          </div>
+          @if (application.presentBlock; as block) {
+            <p class="blocked">Can't be presented: {{ block.reason }} {{ block.fix }}</p>
+          }
+          @if (application.status !== 'withdrawn') {
+            <div class="actions">
+              @if (application.status === 'draft') {
+                @if (!application.presentBlock) {
+                  <button
+                    type="button"
+                    [disabled]="busy()"
+                    [attr.aria-label]="'Present for ' + application.openingTitle"
+                    (click)="present.emit(application)"
+                  >
+                    Present
+                  </button>
+                } @else if (application.presentBlock.code === 'SUMMARY_REQUIRED') {
+                  <button
+                    type="button"
+                    [disabled]="busy()"
+                    [attr.aria-label]="'Write summary to present for ' + application.openingTitle"
+                    (click)="writeSummary.emit()"
+                  >
+                    Write summary
+                  </button>
+                }
+              }
+              <button
+                type="button"
+                [disabled]="busy()"
+                [attr.aria-label]="'Withdraw from ' + application.openingTitle"
+                (click)="confirmWithdraw(application)"
+              >
+                Withdraw
+              </button>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

@@ -1,0 +1,62 @@
+<p><a routerLink="/candidates">Back to the candidate list</a></p>
+
+@if (notFound(); as refusal) {
+  <p class="error" role="alert">{{ refusal.reason }} {{ refusal.fix }}</p>
+} @else {
+  @if (profileError(); as error) {
+    <p class="error" role="alert">
+      {{ error.reason }} {{ error.fix }}
+      <button type="button" (click)="reload()">Try again</button>
+    </p>
+  }
+
+  <!-- A reload replaces the data without clearing it first, so an open editor stays open. -->
+  @if (profile(); as candidate) {
+    <h2>{{ candidate.name }}</h2>
+    <p class="muted">{{ candidate.role }}</p>
+
+    <div class="messages">
+      @if (message(); as message) {
+        @if (message.kind === 'error') {
+          <p class="error" role="alert">{{ message.refusal.reason }} {{ message.refusal.fix }}</p>
+        }
+      }
+      <p class="success" role="status">
+        @if (message(); as message) {
+          @if (message.kind === 'success') {
+            {{ message.text }}
+          }
+        }
+      </p>
+    </div>
+
+    <app-summary-editor
+      #editor
+      [candidateId]="candidate.id"
+      [summary]="candidate.summary"
+      [busy]="busy()"
+      (saved)="summarySaved()"
+      (refused)="summaryRefused()"
+    />
+
+    <app-application-list
+      [applications]="candidate.applications"
+      [busy]="busy()"
+      (present)="present($event)"
+      (withdraw)="withdraw($event)"
+      (writeSummary)="editor.open()"
+    />
+
+    <app-opening-list
+      [openings]="openings()"
+      [error]="openingsError()"
+      [busy]="busy()"
+      (searched)="searchOpenings($event)"
+      (loadMore)="loadMoreOpenings()"
+      (retry)="reload()"
+      (add)="add($event)"
+    />
+  } @else if (!profileError()) {
+    <p>Loading candidate...</p>
+  }
+}

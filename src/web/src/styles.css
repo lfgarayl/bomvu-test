@@ -1,4 +1,131 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  line-height: 1.4;
+  color: #1c1c1c;
+  overflow-wrap: anywhere;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #ccc;
+}
+
+header h1 {
+  margin: 0 auto 0 0;
+  font-size: 1.25rem;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+input,
+select {
+  min-height: 2.25rem;
+}
+
+button {
+  padding: 0.25rem 0.9rem;
+}
+
+.search,
+label[for] {
+  display: block;
+}
+
+.search input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+}
+
+.rows {
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.rows p {
+  margin: 0.4rem 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.muted {
+  color: #595959;
+}
+
+.summary,
+blockquote {
+  white-space: pre-wrap;
+}
+
+.blocked {
+  color: #7a4100;
+}
+
+.error,
+.success:not(:empty) {
+  padding: 0.6rem 0.75rem;
+  border-left: 4px solid;
+}
+
+.error {
+  border-color: #a4001d;
+  background: #fdecee;
+}
+
+.success {
+  margin: 0;
+}
+
+.success:not(:empty) {
+  margin: 0.75rem 0;
+  border-color: #1b6b32;
+  background: #e8f5ec;
+}
+
+/* Stays on screen, so the answer is seen wherever the button was. */
+.messages {
+  position: sticky;
+  top: 0;
+}
+
+.messages .error {
+  margin: 0;
+}
+
+strong + .muted {
+  margin-left: 0.5rem;
 }

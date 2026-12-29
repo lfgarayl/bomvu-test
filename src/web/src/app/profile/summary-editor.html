@@ -1,0 +1,33 @@
+<section aria-labelledby="summary-heading">
+  <h3 id="summary-heading">Summary</h3>
+
+  @if (editing()) {
+    <form (submit)="save($event)">
+      @if (refusal(); as refusal) {
+        <div class="error" role="alert">
+          <p>{{ refusal.reason }} {{ refusal.fix }}</p>
+          @if (refusal.currentSummary !== undefined) {
+            <p>Current summary:</p>
+            <blockquote>{{ refusal.currentSummary || '(empty)' }}</blockquote>
+          }
+        </div>
+      }
+      <label for="summary-text">Summary text</label>
+      <textarea
+        #box
+        id="summary-text"
+        rows="6"
+        [value]="text()"
+        [readOnly]="saving()"
+        (input)="text.set(box.value)"
+      ></textarea>
+      <div class="actions">
+        <button type="submit" [disabled]="saving()">Save summary</button>
+        <button type="button" [disabled]="saving()" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  } @else {
+    <p class="summary">{{ summary() || 'No summary yet.' }}</p>
+    <button type="button" [disabled]="busy()" (click)="open()">Edit summary</button>
+  }
+</section>

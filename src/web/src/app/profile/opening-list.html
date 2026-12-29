@@ -1,0 +1,51 @@
+<section aria-labelledby="openings-heading">
+  <h3 id="openings-heading">Openings</h3>
+
+  <label class="search">
+    Search by title or client
+    <input #box type="search" (input)="typed.next(box.value)" />
+  </label>
+
+  @if (error(); as error) {
+    <p class="error" role="alert">
+      {{ error.reason }} {{ error.fix }}
+      <button type="button" (click)="retry.emit()">Try again</button>
+    </p>
+  }
+
+  @if (openings(); as page) {
+    @if (page.items.length === 0) {
+      <p>No openings match</p>
+    } @else {
+      <ul class="rows">
+        @for (opening of page.items; track opening.id) {
+          <li>
+            <div>
+              <strong>{{ opening.title }}</strong>
+              <span class="muted">{{ opening.clientName }}</span>
+            </div>
+            @if (opening.addBlock; as block) {
+              <p class="blocked">{{ block.reason }} {{ block.fix }}</p>
+            } @else {
+              <div class="actions">
+                <button
+                  type="button"
+                  [disabled]="busy()"
+                  [attr.aria-label]="'Add to ' + opening.title"
+                  (click)="add.emit(opening)"
+                >
+                  Add
+                </button>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+      @if (page.total > page.items.length) {
+        <button type="button" (click)="loadMore.emit()">Load more</button>
+      }
+    }
+  } @else if (!error()) {
+    <p>Loading openings...</p>
+  }
+</section>

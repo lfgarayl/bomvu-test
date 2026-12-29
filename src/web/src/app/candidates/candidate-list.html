@@ -1,0 +1,33 @@
+<h2>Candidates</h2>
+
+<label class="search">
+  Search by name or role
+  <input #box type="search" (input)="typed.next(box.value)" />
+</label>
+
+@if (error(); as error) {
+  <p class="error" role="alert">
+    {{ error.reason }} {{ error.fix }}
+    <button type="button" (click)="load()">Try again</button>
+  </p>
+}
+
+@if (result(); as result) {
+  @if (result.items.length === 0) {
+    <p>No candidates match</p>
+  } @else {
+    <ul class="rows">
+      @for (candidate of result.items; track candidate.id) {
+        <li>
+          <a [routerLink]="['/candidates', candidate.id]">{{ candidate.name }}</a>
+          <span class="muted">{{ candidate.role }}</span>
+        </li>
+      }
+    </ul>
+    @if (result.total > result.items.length) {
+      <button type="button" [disabled]="loading()" (click)="loadMore()">Load more</button>
+    }
+  }
+} @else if (loading()) {
+  <p>Loading candidates...</p>
+}
