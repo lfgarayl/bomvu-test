@@ -7,7 +7,7 @@ Connects a candidate with an opening as a draft, presents it to the client, or w
 ## ADDED Requirements
 
 ### Requirement: Every refusal says why and what to do
-Source: "What to build" 3. Every refused action on an application SHALL return a code, a reason and a fix, as listed under "Refusals" in `design.md`.
+Source: "What to build" 3. Every refused action on an application SHALL return a code, a reason and a fix, as listed under "Refusals" in `docs/api-contract.md`.
 
 #### Scenario: Reason and fix are always present
 - **WHEN** any action is refused with one of those codes

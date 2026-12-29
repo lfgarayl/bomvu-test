@@ -16,7 +16,7 @@ A small web app: a recruiter adds a candidate to a job opening in three clicks o
 - **Backend:** .NET 10, one Minimal API project, one file per action in `Features/`. `Domain/` has no EF Core or HTTP references. No MediatR and no repositories.
 - **Packages:** pin Microsoft, EF Core and Npgsql packages to `10.*`; version 11 does not support .NET 10.
 - **Writes:** open a transaction, lock the candidate row, read, decide with `ApplicationRules`, save. Reads never lock.
-- **Errors:** ProblemDetails with a stable `code`.
+- **API:** `docs/api-contract.md` is frozen. Errors are ProblemDetails with a stable `code`.
 - **Frontend:** Angular 21, standalone components, signals. It shows the server's answers and never re-implements a rule.
 - **Tests:** xUnit on real PostgreSQL. Test names contain the scenario name.
 

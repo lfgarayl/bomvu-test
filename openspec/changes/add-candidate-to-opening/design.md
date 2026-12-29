@@ -49,39 +49,7 @@ Compose services `app` and `db`, plus `reset`, `tests` and `case8`, run with `do
 
 ## API
 
-Changes to applications need `X-Recruiter-Id`. Refusals are ProblemDetails with `code`, `reason` and `fix`. Unknown ids return 404. Application ids are GUIDs, so an id from before a reset never matches a new application.
-
-| Method and path | Result |
-|---|---|
-| `GET /api/recruiters` | `[{id, name}]` |
-| `GET /api/candidates?search&page` | `{items: [{id, name, role}], total}` |
-| `GET /api/candidates/{id}` | `{id, name, role, summary, applications: [{id, openingTitle, clientName, status, changedBy, presentBlock}]}` |
-| `GET /api/candidates/{id}/openings?search&page` | `{items: [{id, title, clientName, addBlock}], total}` |
-| `PUT /api/candidates/{id}/summary` `{summary, previousSummary}` | 204, or 409 `SUMMARY_CHANGED` with `currentSummary` |
-| `POST /api/candidates/{id}/applications` `{openingId}` | 201 |
-| `POST /api/applications/{id}/present` | 204 |
-| `POST /api/applications/{id}/withdraw` `{expectedStatus}` | 204 |
-| `POST /api/sample-data/reset` | 204 |
-| `GET /health` | 200 |
-
-`addBlock` and `presentBlock` are `null`, or `{code, reason, fix}`. `presentBlock` is only filled for drafts. `changedBy` is `null` for unchanged sample data. Pages have 20 items, ordered by name or title and then id; openings list open ones first. The screen shows "Load more" only when there are more, and it is the first thing to cut.
-
-### Refusals
-
-All are 409 unless noted.
-
-| Code | Reason | Fix |
-|---|---|---|
-| `OPENING_CLOSED` | The opening is closed | Choose an open opening |
-| `ALREADY_ACTIVE` | The candidate already has a draft, or is already presented, there | Use that application in the candidate's applications |
-| `RESERVED_FOR_OTHER_CLIENT` | Reserved for the named client | Withdraw the named presented applications |
-| `SUMMARY_REQUIRED` | The candidate has no summary | Write a summary |
-| `NOT_A_DRAFT` | The application is already presented or withdrawn | If presented, nothing to do; if withdrawn, add the candidate again |
-| `ALREADY_WITHDRAWN` | The application is already withdrawn | Nothing to do; add the candidate again if needed |
-| `STATUS_CHANGED` | The application changed since the screen loaded | Check its current status and try again |
-| `APPLICATION_NOT_FOUND` (404) | The application no longer exists | Use the refreshed list |
-| `SUMMARY_CHANGED` | Another recruiter changed the summary | Read the new summary, then save again if needed |
-| `UNKNOWN_RECRUITER` (400) | No valid recruiter was sent | Choose a recruiter in the menu |
+Frozen in `docs/api-contract.md`: shapes, endpoints, refusals and order of checks. Application ids are GUIDs, so an id from before a reset never matches a new application. "Load more" is shown only when there are more items, and it is the first thing to cut.
 
 ## Risks / Trade-offs
 

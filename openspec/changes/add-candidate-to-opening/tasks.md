@@ -11,12 +11,12 @@ The human reviews and commits after every group. Test names contain the scenario
 
 ## 2. Rules (test-writer, then backend-dev)
 
-- [ ] 2.1 Failing unit tests for `ApplicationRules`: refusals, their reason and fix, and the reason order (A10)
+- [x] 2.1 Failing unit tests for `ApplicationRules`: refusals, their reason and fix, and the reason order (A10)
 - [ ] 2.2 `ApplicationRules` passes them
 
 ## 3. API (test-writer, then backend-dev)
 
-- [ ] 3.1 Failing API tests for all four specs, except scenarios with simultaneous requests
+- [x] 3.1 Failing API tests for all four specs, except scenarios with simultaneous requests
 - [ ] 3.2 First load, reset, reads, summary, add, present, withdraw; no lock yet
 
 ## 4. Simultaneous actions (test-writer, then backend-dev)

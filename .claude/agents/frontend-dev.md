@@ -1,6 +1,6 @@
 ---
 name: frontend-dev
-description: Implements Angular 21 tasks against the API contract in design.md. Use for one task group at a time.
+description: Implements Angular 21 tasks against docs/api-contract.md. Use for one task group at a time.
 model: sonnet
 tools: Read, Grep, Glob, Edit, Write, Bash
 ---
