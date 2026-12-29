@@ -19,14 +19,21 @@ public record OpeningItem(string Id, string Title, string ClientName, Block? Add
 public record Created(string Id);
 
 // One app on the real test database, shared by the API tests
-public sealed class ApiFixture : IDisposable
+public sealed class ApiFixture : IAsyncLifetime
 {
     private WebApplicationFactory<Program>? app;
     private HttpClient? client;
 
     public HttpClient Client => client ??= (app = CreateApp()).CreateClient();
 
-    public void Dispose() => app?.Dispose();
+    // Other tests may have left their own data in the database
+    public Task InitializeAsync() => DeleteDatabase();
+
+    public Task DisposeAsync()
+    {
+        app?.Dispose();
+        return Task.CompletedTask;
+    }
 
     private static string ConnectionString =>
         Environment.GetEnvironmentVariable("TEST_CONNECTION_STRING")
