@@ -23,3 +23,6 @@ Thumbs.db
 
 # The test statement belongs to the company; not republished here
 *.pdf
+
+# Private notes
+notes/
