@@ -23,7 +23,7 @@ export class SummaryEditor {
   readonly candidateId = input.required<string>();
   readonly summary = input.required<string>();
   readonly busy = input(false);
-  readonly saved = output();
+  readonly saved = output<string>();
   readonly refused = output();
 
   protected readonly editing = signal(false);
@@ -65,7 +65,7 @@ export class SummaryEditor {
       next: () => {
         this.saving.set(false);
         this.editing.set(false);
-        this.saved.emit();
+        this.saved.emit(this.text().trim());
       },
       error: (error) => {
         const refusal = toRefusal(error);

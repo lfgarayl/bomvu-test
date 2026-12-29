@@ -17,6 +17,7 @@ public static class SaveSummary
         if (summary.Length > MaxLength) return Refusals.SummaryTooLong();
 
         await using var transaction = await db.Database.BeginTransactionAsync();
+        await db.LockCandidate(id);
 
         var candidate = await db.Candidates.SingleOrDefaultAsync(c => c.Id == id);
         if (candidate is null) return Refusals.CandidateNotFound();

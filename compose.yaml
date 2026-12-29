@@ -17,8 +17,10 @@ services:
 
   app:
     build: .
+    # Every command that starts the app uses the current code
+    pull_policy: build
     ports:
-      - "8080:8080"
+      - "${APP_PORT:-8080}:8080"
     environment:
       ConnectionStrings__Default: Host=db;Database=bomvu;Username=bomvu;Password=local-only
     depends_on:
@@ -38,6 +40,25 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  reset:
+    profiles: [commands]
+    image: node:24-slim
+    command: node /scripts/reset.mjs
+    volumes:
+      - ./scripts:/scripts:ro
+    depends_on: [app]
+
+  case8:
+    profiles: [commands]
+    image: node:24-slim
+    command: node /scripts/case8.mjs
+    environment:
+      # Set APP_URL to run it against another address, such as the live app
+      APP_URL: ${APP_URL:-http://app:8080}
+    volumes:
+      - ./scripts:/scripts:ro
+    depends_on: [app]
 
 volumes:
   db-data:

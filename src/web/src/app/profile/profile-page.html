@@ -35,7 +35,7 @@
       [candidateId]="candidate.id"
       [summary]="candidate.summary"
       [busy]="busy()"
-      (saved)="summarySaved()"
+      (saved)="summarySaved($event)"
       (refused)="summaryRefused()"
     />
 

@@ -164,6 +164,27 @@ public class SimultaneousApiTests(ApiFixture fixture) : ApiTest(fixture)
         Assert.StartsWith($"409 {expectedCode} ", await Answer(await request.WaitAsync(Timeout)));
     }
 
+    [Fact]
+    public async Task Rules_hold_for_simultaneous_actions_present_sees_a_summary_cleared_first()
+    {
+        await WarmUp();
+        var draft = await Client.ApplicationId("k6", "Customer Support Agent");
+
+        Task<HttpResponseMessage> request;
+        await using (var db = ApiFixture.Database())
+        await using (var held = await LockCandidate(db, "k6"))
+        {
+            request = Task.Run(() => Client.Present(draft));
+            await Task.Delay(500);
+
+            await db.Candidates.Where(c => c.Id == "k6")
+                .ExecuteUpdateAsync(set => set.SetProperty(c => c.Summary, ""));
+            await held.CommitAsync();
+        }
+
+        Assert.StartsWith("409 SUMMARY_REQUIRED ", await Answer(await request.WaitAsync(Timeout)));
+    }
+
     // Runs the round from the sample data again and again, and reports every round that failed
     private async Task Repeat(Func<Task> round)
     {

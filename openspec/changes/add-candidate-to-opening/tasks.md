@@ -22,8 +22,8 @@ The human reviews and commits after every group. Test names contain the scenario
 ## 4. Simultaneous actions (test-writer, then backend-dev)
 
 - [x] 4.1 Repeated tests for "Rules hold for simultaneous actions", "Two saves at the same moment" and "Reset during a change"; confirm case 8 fails without the lock and note it in `docs/ai-log.md`
-- [ ] 4.2 Add the candidate lock (D3) and the reset lock (D7); the tests pass
-- [ ] 4.3 Compose commands `reset`, `tests` and `case8`
+- [x] 4.2 Add the candidate lock (D3) and the reset lock (D7); the tests pass
+- [x] 4.3 Compose commands `reset`, `tests` and `case8`
 
 ## 5. Frontend (frontend-dev)
 
@@ -35,6 +35,6 @@ The human reviews and commits after every group. Test names contain the scenario
 
 - [ ] 6.1 README: run, commands, decisions, assumptions, next steps, "How I used AI", "Another way" (150 words at most)
 - [ ] 6.2 checker: all checks and README commands from a clean clone
-- [ ] 6.3 spec-reviewer: code and tests against the spec; fix blockers and majors
+- [x] 6.3 spec-reviewer: code and tests against the spec; fix blockers and majors
 - [ ] 6.4 Final deploy; try the 8 cases on the live link
 - [ ] 6.5 Human: screen recording, 3 minutes at most

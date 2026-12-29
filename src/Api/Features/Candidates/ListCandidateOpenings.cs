@@ -22,7 +22,7 @@ public static class ListCandidateOpenings
             select new { Opening = opening, Client = client };
         if (!string.IsNullOrEmpty(search))
         {
-            var term = search.ToLowerInvariant();
+            var term = search.Trim().ToLowerInvariant();
             openings = openings.Where(o =>
                 o.Opening.Title.ToLower().Contains(term) || o.Client.Name.ToLower().Contains(term));
         }

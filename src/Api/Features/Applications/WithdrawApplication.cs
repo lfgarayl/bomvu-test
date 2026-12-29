@@ -23,12 +23,13 @@ public static class WithdrawApplication
 
         await using var transaction = await db.Database.BeginTransactionAsync();
 
-        // Only to know whose application it is; what is decided on is read below
+        // Only to know which candidate to lock; what is decided on is read after the lock
         var candidateId = await db.Applications
             .Where(a => a.Id == applicationId)
             .Select(a => a.CandidateId)
             .SingleOrDefaultAsync();
         if (candidateId is null) return Refusals.ApplicationNotFound();
+        await db.LockCandidate(candidateId);
 
         var application = await db.Applications.SingleOrDefaultAsync(a => a.Id == applicationId);
         if (application is null) return Refusals.ApplicationNotFound();

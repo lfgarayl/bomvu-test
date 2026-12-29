@@ -81,7 +81,7 @@ public class ContractApiTests(ApiFixture fixture) : ApiTest(fixture)
     [Fact]
     public async Task Openings_search_also_matches_the_client()
     {
-        var page = await Client.Read<Page<OpeningItem>>("/api/candidates/k1/openings?search=roofing");
+        var page = await Client.Read<Page<OpeningItem>>("/api/candidates/k1/openings?search=roofing%20");
 
         Assert.Equal(["Sales Representative", "Bookkeeper"], page.Items.Select(o => o.Title));
     }

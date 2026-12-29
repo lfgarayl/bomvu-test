@@ -123,7 +123,9 @@ export class ProfilePage {
     );
   }
 
-  protected summarySaved(): void {
+  protected summarySaved(summary: string): void {
+    // Shown at once; the reload then brings what it changes elsewhere
+    this.profile.update((profile) => profile && { ...profile, summary });
     this.message.set({ kind: 'success', text: 'Summary saved.' });
     this.reload();
   }

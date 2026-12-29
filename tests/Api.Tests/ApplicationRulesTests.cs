@@ -45,6 +45,14 @@ public class ApplicationRulesTests
             Reserved("Withdraw the presented application for Customer Support Agent first."),
             Add(Tomas, SalesRep, Roofing, App(Presented, SupportAgent, Dental)));
 
+    // A03
+    [Fact]
+    public void Add_refusal_reserved_even_if_the_presented_opening_is_now_closed() =>
+        Assert.Equal(
+            new Block("RESERVED_FOR_OTHER_CLIENT", "Tomas Quill is reserved for Example Roofing.",
+                "Withdraw the presented application for Bookkeeper first."),
+            Add(Tomas, SupportAgent, Dental, App(Presented, Bookkeeper, Roofing)));
+
     [Fact]
     public void Add_refusal_several_presented_applications_are_named_by_title() =>
         Assert.Equal(

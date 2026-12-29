@@ -12,7 +12,7 @@ public class CandidateApiTests(ApiFixture fixture) : ApiTest(fixture)
     [Fact]
     public async Task Search_by_name()
     {
-        var page = await Client.Read<Page<CandidateListItem>>("/api/candidates?search=lucia");
+        var page = await Client.Read<Page<CandidateListItem>>("/api/candidates?search=lucia%20");
 
         Assert.Equal(new CandidateListItem("k1", "Lucia Ferro", "Customer support"), Assert.Single(page.Items));
         Assert.Equal(1, page.Total);

@@ -1,5 +1,5 @@
 # 1. Build the Angular app
-FROM node:24-alpine AS web
+FROM node:24-slim AS web
 WORKDIR /web
 COPY src/web/package.json src/web/package-lock.json ./
 RUN npm ci
@@ -18,7 +18,9 @@ COPY tests/Api.Tests/ tests/Api.Tests/
 
 # Only built for "docker compose run --rm tests"
 FROM source AS tests
-CMD ["dotnet", "test", "Bomvu.slnx"]
+COPY --from=web /usr/local/bin/node /usr/local/bin/node
+COPY --from=web /web /web
+CMD (cd /web && node node_modules/@angular/cli/bin/ng.js test --watch=false) && dotnet test Bomvu.slnx
 
 # 3. Publish the API
 FROM source AS publish

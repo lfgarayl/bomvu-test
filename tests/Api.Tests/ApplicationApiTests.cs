@@ -255,6 +255,20 @@ public class ApplicationApiTests(ApiFixture fixture) : ApiTest(fixture)
         Assert.Equal(ApplicationStatus.Draft, Assert.Single(await SavedData.Applications("k2", "o3")).Status);
     }
 
+    // A05
+    [Fact]
+    public async Task Withdraw_from_a_closed_opening()
+    {
+        var id = await Client.ApplicationId("k4", "Sales Representative");
+        await using (var db = ApiFixture.Database())
+        {
+            (await db.Openings.FindAsync("o3"))!.Status = OpeningStatus.Closed;
+            await db.SaveChangesAsync();
+        }
+
+        await Client.Withdraw(id, "draft").ShouldBe(HttpStatusCode.NoContent);
+    }
+
     [Fact]
     public async Task Still_reserved_until_every_presented_application_is_withdrawn()
     {

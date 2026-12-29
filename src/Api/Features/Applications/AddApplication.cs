@@ -1,7 +1,6 @@
 using Api.Data;
 using Api.Domain;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 
 namespace Api.Features.Applications;
 
@@ -16,6 +15,7 @@ public static class AddApplication
         if (openingId is null) return Refusals.InvalidRequest("openingId");
 
         await using var transaction = await db.Database.BeginTransactionAsync();
+        await db.LockCandidate(id);
 
         var candidate = await db.Candidates.SingleOrDefaultAsync(c => c.Id == id);
         if (candidate is null) return Refusals.CandidateNotFound();
@@ -37,17 +37,7 @@ public static class AddApplication
             ChangedBy = recruiterId
         };
         db.Applications.Add(application);
-
-        try
-        {
-            await db.SaveChangesAsync();
-        }
-        catch (DbUpdateException error)
-            when (error.InnerException is PostgresException { ConstraintName: "ux_applications_active" })
-        {
-            // Another request inserted the same draft first
-            return Refusals.Refused(ApplicationRules.AlreadyActive(candidate, opening, ApplicationStatus.Draft));
-        }
+        await db.SaveChangesAsync();
         await transaction.CommitAsync();
 
         return Results.Json(new { application.Id }, statusCode: StatusCodes.Status201Created);

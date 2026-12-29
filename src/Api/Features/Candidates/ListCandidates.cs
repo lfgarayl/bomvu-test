@@ -15,7 +15,7 @@ public static class ListCandidates
         if (!string.IsNullOrEmpty(search))
         {
             // Contains is literal: EF escapes % and _ in the text searched for
-            var term = search.ToLowerInvariant();
+            var term = search.Trim().ToLowerInvariant();
             candidates = candidates.Where(c => c.Name.ToLower().Contains(term) || c.Role.ToLower().Contains(term));
         }
 

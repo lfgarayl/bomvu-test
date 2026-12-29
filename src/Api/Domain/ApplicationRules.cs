@@ -54,7 +54,7 @@ public static class ApplicationRules
         return null;
     }
 
-    public static Block AlreadyActive(Candidate candidate, Opening opening, ApplicationStatus status)
+    private static Block AlreadyActive(Candidate candidate, Opening opening, ApplicationStatus status)
     {
         var reason = status == ApplicationStatus.Draft
             ? $"{candidate.Name} already has a draft for {opening.Title}."

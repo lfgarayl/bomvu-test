@@ -8,6 +8,7 @@ public static class ResetSampleData
     public static async Task<IResult> Handle(AppDbContext db)
     {
         await using var transaction = await db.Database.BeginTransactionAsync();
+        await db.LockAllCandidates();
 
         // Rows that point to others are deleted first
         await db.Applications.ExecuteDeleteAsync();

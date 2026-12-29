@@ -86,6 +86,49 @@ textarea {
   color: #595959;
 }
 
+/* Each part of the profile has its own colour */
+.section {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border-left: 5px solid;
+  border-radius: 6px;
+}
+
+.section h3 {
+  margin: 0;
+}
+
+.section h3 + .muted {
+  margin: 0.15rem 0 0.75rem;
+}
+
+.section .rows {
+  margin: 0.75rem 0 0;
+}
+
+.section .rows li {
+  margin-bottom: 0.5rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.summary-section {
+  border-color: #2b6cb0;
+  background: #e6f0fa;
+}
+
+.applications-section {
+  border-color: #6b46c1;
+  background: #eee8fa;
+}
+
+.openings-section {
+  border-color: #0f766e;
+  background: #dff3f0;
+}
+
 .summary,
 blockquote {
   white-space: pre-wrap;
@@ -116,14 +159,23 @@ blockquote {
   background: #e8f5ec;
 }
 
-/* Stays on screen, so the answer is seen wherever the button was. */
+/* At the bottom of the screen, so the answer is seen wherever the button was. */
 .messages {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
 }
 
-.messages .error {
+.messages .error,
+.messages .success:not(:empty) {
   margin: 0;
+}
+
+/* Room to scroll the last rows above the message. */
+app-profile-page {
+  display: block;
+  padding-bottom: 5rem;
 }
 
 strong + .muted {

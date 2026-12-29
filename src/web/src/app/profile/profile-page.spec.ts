@@ -1,8 +1,10 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ApplicationItem, CandidateProfile, OpeningItem } from '../api/types';
+import { recruiterInterceptor } from '../recruiter/recruiter.interceptor';
+import { RecruiterService } from '../recruiter/recruiter.service';
 import { ProfilePage } from './profile-page';
 
 const PROFILE = '/api/candidates/c1';
@@ -44,9 +46,14 @@ describe('ProfilePage', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(withInterceptors([recruiterInterceptor])),
+        provideHttpClientTesting(),
+      ],
     });
     http = TestBed.inject(HttpTestingController);
+    TestBed.inject(RecruiterService).selectedId.set('r2');
   });
 
   afterEach(() => {
@@ -94,6 +101,7 @@ describe('ProfilePage', () => {
     expect(button('Add to Customer Support Agent')!.disabled).toBe(true);
     const post = http.expectOne(`${PROFILE}/applications`);
     expect(post.request.body).toEqual({ openingId: 'o1' });
+    expect(post.request.headers.get('X-Recruiter-Id')).toBe('r2');
     post.flush({ id: 'a1' });
     answer(profile({ applications: [application()] }));
 
@@ -162,6 +170,8 @@ describe('ProfilePage', () => {
     const put = http.expectOne(`${PROFILE}/summary`);
     expect(put.request.body).toEqual({ summary: 'My text', previousSummary: 'Old summary' });
     put.flush(null);
+    fixture.detectChanges();
+    expect(element().querySelector('.summary')!.textContent).toBe('My text');
     answer(profile({ summary: 'My text' }));
   });
 
