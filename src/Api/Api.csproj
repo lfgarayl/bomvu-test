@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Next to the app when it runs, in tests and when published -->
+    <Content Update="sample-data.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- Design is only used by "dotnet ef" to create migrations -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" PrivateAssets="all" />
     <!-- Keeps the tests on the same EF Core patch as Design; without it the test build fails -->
