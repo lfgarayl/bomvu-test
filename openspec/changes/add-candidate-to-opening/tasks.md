@@ -4,9 +4,9 @@ The human reviews and commits after every group. Test names contain the scenario
 
 ## 1. Skeleton (backend-dev)
 
-- [ ] 1.1 Solution with `src/Api` and `tests/Api.Tests`, `/health`, DbContext, first migration with the partial unique index
-- [ ] 1.2 Angular 21 app in `src/web`, served by the API
-- [ ] 1.3 Dockerfile and `compose.yaml`; `docker compose up --build` shows the app at one URL
+- [x] 1.1 Solution with `src/Api` and `tests/Api.Tests`, `/health`, DbContext, first migration with the partial unique index
+- [x] 1.2 Angular 21 app in `src/web`, served by the API
+- [x] 1.3 Dockerfile and `compose.yaml`; `docker compose up --build` shows the app at one URL
 - [ ] 1.4 Deploy the skeleton to Render and Neon as soon as the accounts exist, with an uptime ping on `/health`
 
 ## 2. Rules (test-writer, then backend-dev)
