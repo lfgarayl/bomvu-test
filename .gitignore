@@ -26,3 +26,5 @@ Thumbs.db
 
 # Private notes
 notes/
+.neon
+.env.local
