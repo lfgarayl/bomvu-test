@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  Time-boxed technical test: prefer the smallest design that satisfies the statement.
+  Reviewers use a public link and start each case from the sample data.
+  No login. The acting recruiter is sent in the X-Recruiter-Id header.
+  All artifacts are written in plain, brief English.
+
+rules:
+  proposal:
+    - List every assumption that resolves an ambiguity in the statement, numbered (A01, A02, ...).
+  specs:
+    - 'Every requirement names its source in the statement, for example "Source: rule 3".'
+    - Scenarios use the sample data and name the error code for each refusal.
+  tasks:
+    - Group tasks by owner agent and name the scenarios they satisfy.
+    - Tests for a scenario come before the code that implements it.
+
+operations:
+  apply:
+    guidance:
+      - Stop after each task group so the human can review and commit; never run git commit.
