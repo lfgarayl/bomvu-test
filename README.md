@@ -2,7 +2,7 @@
 
 A recruiter adds a candidate to a job opening in **one click** from their profile. Every opening they can't use says why, and what to do about it.
 
-- **Live app:** _link to add_ (free hosting; the first load may take up to a minute)
+- **Live app:** https://bomvu-test.onrender.com (free hosting; the first load may take up to a minute)
 - **Recording:** _link to add_
 
 ## Run it
@@ -19,6 +19,8 @@ You only need [Docker](https://www.docker.com/products/docker-desktop/).
 The first run downloads and builds everything, so it takes a few minutes. `case8` resets the data first. If port 8080 is taken, set the `APP_PORT` environment variable.
 
 The app also has a **Reset sample data** button.
+
+To run case 8 against the live app: `docker compose run --rm -e APP_URL=https://bomvu-test.onrender.com case8`
 
 ## Main decisions
 
@@ -45,7 +47,8 @@ The full list is in the [proposal](openspec/changes/add-candidate-to-opening/pro
 2. Live updates when another recruiter changes the candidate you are viewing.
 3. Search indexes for thousands of candidates, then a read replica. CQRS only if search needs its own data model.
 4. A warning before leaving the page with an unsaved summary.
-5. Browser tests for the 8 cases.
+5. More Browser tests for the 8 cases.
+6. AI component to extract and select skills from a specific input of a recruiter.
 
 ## How I used AI
 
@@ -57,10 +60,12 @@ It also got things wrong. Its first concurrency tests only checked that a change
 
 ## Another way
 
-Stop asking the recruiter to pick an opening. While they read a profile, they press one key: "I like this person".
+Stop the process of asking the recruiter to pick an opening. While a recruiter read a profile, they press one key that represents: "I like this person".
 
-The system already knows which openings are open, which clients the candidate is free for, and what each job needs. It suggests the two or three best openings, creates the drafts, and puts them in a queue. Later the recruiter goes through the queue once, for all candidates, and presents or discards each draft.
+The system already knows which openings are open, which clients the candidate is free for, and what each job needs. I would create a feature for suggestions on the two or three best openings, creates the drafts, and puts them in a queue. Later the recruiter goes through the queue once, for all candidates, and presents or discards each draft.
 
-Blocked openings never appear as options. If a candidate becomes free, or a closed opening reopens, the suggestion shows up by itself.
+ So if a candidate becomes free, or a closed opening reopens, the suggestion shows up by itself.
 
 The work changes from searching and adding to deciding. The risk is trusting bad suggestions, so I would start by only suggesting, and measure how often recruiters agree before creating drafts automatically.
+
+I would add AI in the middle of the process as well, a component that extract the input of the desired skills for a candidate and retrieve the data from a database based on the structured output selected by the component, it allows interactive, speed and specific search on so many parameters that a candidate can have based on the multiple requirements of an open position.

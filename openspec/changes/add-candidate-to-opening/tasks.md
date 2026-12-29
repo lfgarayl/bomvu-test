@@ -33,8 +33,8 @@ The human reviews and commits after every group. Test names contain the scenario
 
 ## 6. Review and delivery
 
-- [ ] 6.1 README: run, commands, decisions, assumptions, next steps, "How I used AI", "Another way" (150 words at most)
-- [ ] 6.2 checker: all checks and README commands from a clean clone
+- [x] 6.1 README: run, commands, decisions, assumptions, next steps, "How I used AI", "Another way" (150 words at most)
+- [x] 6.2 checker: all checks and README commands from a clean clone
 - [x] 6.3 spec-reviewer: code and tests against the spec; fix blockers and majors
-- [ ] 6.4 Final deploy; try the 8 cases on the live link
+- [x] 6.4 Final deploy; try the 8 cases on the live link
 - [ ] 6.5 Human: screen recording, 3 minutes at most
